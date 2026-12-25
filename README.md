@@ -1,7 +1,8 @@
 # Diva Revive README
 
 This is my project, for my personal practice. 
-If any bug occurs, please contact me by email: midori_ki@outlook.com
+If any bug occurs, please make an issue, 
+I am learning how to use git...
 
 I added the SQLite database to record the imported songs, and I am learning 
 SQL syntax for the C interface.
