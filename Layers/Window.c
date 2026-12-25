@@ -28,21 +28,25 @@ void ShowWindow(WindowSet *pWindowSet) // display window
     );
     if(!pWindowSet)
     {
-        fprintf(stderr, "Error: %s\n", SDL_GetError());
+        fprintf(stderr, "Error creating window: %s\n", SDL_GetError());
         exit(EXIT_FAILURE);
     }
 
     pWindowSet->pRenderer = SDL_CreateRenderer(pWindowSet->pWindow,
     NULL);
-    if(pWindowSet->pRenderer)
+    if(!pWindowSet->pRenderer)
     {
-        fprintf(stderr, "Error: %s\n", SDL_GetError);
+        fprintf(stderr, "Error creating renderer: %s\n", SDL_GetError());
     }
 
     // show white color to prove that the renderer is normal
     bool RenderResult;
     RenderResult = SDL_SetRenderDrawColorFloat(
-        pWindowSet->pRenderer, 255.0, 255.0, 255.0, 1.0);
+        pWindowSet->pRenderer, 0.0, 0.4, 0.6, 1.0);
+    if(RenderResult == false)
+    {
+        fprintf(stderr, "Error drawing color: %s\n", SDL_GetError());
+    }
     SDL_RenderClear(pWindowSet->pRenderer);
     SDL_RenderPresent(pWindowSet->pRenderer);
 

@@ -17,6 +17,9 @@ int main(int argc, char **argv)
 	WindowSet MainWindowSet;	// main window for playing
 	WindowInit(&MainWindowSet);
 	ShowWindow(&MainWindowSet);
+	char *ImagePath = "TestImage.bmp";
+	MainWindowSet.pSurface = SDL_LoadJPG(ImagePath);
+
 	SDL_Delay(2000);
 	CloseWindow(&MainWindowSet);
 	return 0;
