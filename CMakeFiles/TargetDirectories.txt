@@ -1,4 +1,0 @@
-/home/midori/Documents/C_ProjectWorkspace/DivaRevive/CMakeFiles/SQLite3.dir
-/home/midori/Documents/C_ProjectWorkspace/DivaRevive/CMakeFiles/main.dir
-/home/midori/Documents/C_ProjectWorkspace/DivaRevive/CMakeFiles/edit_cache.dir
-/home/midori/Documents/C_ProjectWorkspace/DivaRevive/CMakeFiles/rebuild_cache.dir
