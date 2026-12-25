@@ -13,3 +13,8 @@ void WindowInit(WindowSet *pWindowSet)
         .Width = 600
     };
 }
+
+void ShowMainWindow(void)
+{
+    
+}

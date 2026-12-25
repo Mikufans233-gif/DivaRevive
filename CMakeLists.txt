@@ -4,16 +4,33 @@ project(ProjectDivaRevive
     DESCRIPTION "A Practice Project, to make itself like Project Diva"
     LANGUAGES C)
 
-set(SQLITE3_PATH "SQLite3" CACHE STRING "Where is the SQLite3.c and SQLite.h?" FORCE)
-mark_as_advanced(SQLITE3_PATH)
 
-add_library(SQLite3 "${SQLITE3_PATH}/sqlite3.c" "${SQLITE3_PATH}/sqlite3.h")
-target_include_directories(SQLite3 PUBLIC "${SQLITE3_PATH}")
+# set the output directory for built objects.
+# This makes sure that the dynamic library goes into the build directory automatically.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+
+
+# add SQLite3 library
+file(GLOB SQLITE3_SOURCES "SQLite3/*.c")
+add_library(SQLite3 SHARED ${SQLITE3_SOURCES})
+target_include_directories(SQLite3 PUBLIC "SQLite3/")
 target_compile_features(SQLite3 PUBLIC c_std_23)
+
+# add SDL3 library
+add_subdirectory(SDL EXCLUDE_FROM_ALL)
+
+# add my SHALLOW implementation for layers
+file(GLOB LAYERS_SOURCES "Layers/*.c")
+add_library(Layers STATIC ${LAYERS_SOURCES})
+target_include_directories(Layers PUBLIC "Layers/")
+target_compile_features(Layers PUBLIC c_std_23)
 
 add_executable(main main.c)
 target_link_libraries(main PUBLIC SQLite3)  #target to be linked -- how to link -- libraries to be linked
-
+target_link_libraries(main PUBLIC SDL3::SDL3)
+target_link_libraries(main PUBLIC Layers)
+target_compile_features(main PUBLIC c_std_23)
 
 message("Dive in the REVIVED Diva World now!")
 #COMPLEX KEYWORD can be used for variable arguments, like __VA_ARGS__
