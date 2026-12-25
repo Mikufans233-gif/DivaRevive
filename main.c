@@ -12,20 +12,13 @@ int main(int argc, char **argv)
 {
 	int Status;
 	char * SongDBName = DB_Specify(argc, argv);
-	sqlite3 *pSongDataBase;
-	Status = sqlite3_open(SongDBName, &pSongDataBase);
 
-	if(Status != SQLITE_OK)
-	{
-		fprintf(stderr, "Error: %s", sqlite3_errmsg(pSongDataBase));
-	}
-	else
-	{
-		fprintf(stdout, "Database %s successfully opened.\n", SongDBName);
-	}
-
-	sqlite3_close(pSongDataBase);
-
+	// open main window
+	WindowSet MainWindowSet;	// main window for playing
+	WindowInit(&MainWindowSet);
+	ShowWindow(&MainWindowSet);
+	SDL_Delay(2000);
+	CloseWindow(&MainWindowSet);
 	return 0;
 }
 
