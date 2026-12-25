@@ -28,7 +28,7 @@ void ShowWindow(WindowSet *pWindowSet) // display window
     );
     if(!pWindowSet)
     {
-        fprintf(stderr, "Error: %s", SDL_GetError());
+        fprintf(stderr, "Error: %s\n", SDL_GetError());
         exit(EXIT_FAILURE);
     }
 
@@ -36,7 +36,7 @@ void ShowWindow(WindowSet *pWindowSet) // display window
     NULL);
     if(pWindowSet->pRenderer)
     {
-        fprintf(stderr, "Error: %s", SDL_GetError);
+        fprintf(stderr, "Error: %s\n", SDL_GetError);
     }
 
     // show white color to prove that the renderer is normal
