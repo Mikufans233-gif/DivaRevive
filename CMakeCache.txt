@@ -213,9 +213,6 @@ ProjectDivaRevive_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 ProjectDivaRevive_SOURCE_DIR:STATIC=/home/midori/Documents/C_ProjectWorkspace/DivaRevive
 
-//Where is the SQLite3.c and SQLite.h?
-SQLITE3_PATH:STRING=SQLite3
-
 
 ########################
 # INTERNAL cache entries
@@ -350,8 +347,6 @@ CMAKE_TAPI-ADVANCED:INTERNAL=1
 CMAKE_UNAME:INTERNAL=/usr/bin/uname
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: SQLITE3_PATH
-SQLITE3_PATH-ADVANCED:INTERNAL=1
 //linker supports push/pop state
 _CMAKE_C_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=TRUE
 //linker supports push/pop state

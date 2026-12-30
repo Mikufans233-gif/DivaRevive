@@ -14,7 +14,7 @@ int main(int argc, char **argv)
 	char * SongDBName = DB_Specify(argc, argv);
 
 	// open main window
-	WindowSet MainWindowSet;	// main window for playing
+	Window_t MainWindowSet;	// main window for playing
 	WindowInit(&MainWindowSet);
 	ShowWindow(&MainWindowSet);
 	char *ImagePath = "TestImage.bmp";

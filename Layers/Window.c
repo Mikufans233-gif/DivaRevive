@@ -8,9 +8,9 @@
 #include "Window.h"
 
 
-void WindowInit(WindowSet *pWindowSet) // initialize a window
+void WindowInit(Window_t *pWindowSet) // initialize a window
 {
-    *pWindowSet = (WindowSet) {
+    *pWindowSet = (Window_t) {
         .pWindow = NULL,
         .pRenderer = NULL,
         .pSurface = NULL,
@@ -20,7 +20,7 @@ void WindowInit(WindowSet *pWindowSet) // initialize a window
     };
 }
 
-void ShowWindow(WindowSet *pWindowSet) // display window
+void ShowWindow(Window_t *pWindowSet) // display window
 {
     SDL_Init(SDL_INIT_VIDEO);
     pWindowSet->pWindow = SDL_CreateWindow(pWindowSet->WindowName, 
@@ -53,7 +53,7 @@ void ShowWindow(WindowSet *pWindowSet) // display window
     return;
 }
 
-void CloseWindow(WindowSet *pWindowSet)
+void CloseWindow(Window_t *pWindowSet)
 {
 
 }

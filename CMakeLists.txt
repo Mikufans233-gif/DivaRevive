@@ -4,6 +4,11 @@ project(ProjectDivaRevive
     DESCRIPTION "A Practice Project, to make itself like Project Diva"
     LANGUAGES C)
 
+## require out-of-source builds
+file(TO_CMAKE_PATH "${PROJECT_BINARY_DIR}/CMakeLists.txt" LOC_PATH)
+if(EXISTS "${LOC_PATH}")    # if the specified dir contains CMAKE text, it must be source dir
+    message(FATAL_ERROR "You cannot build in a source directory (containing CMAKE files).")
+endif()
 
 # set the output directory for built objects.
 # This makes sure that the dynamic library goes into the build directory automatically.

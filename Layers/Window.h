@@ -14,10 +14,10 @@ typedef struct
     int Height;
     int Width;
     char *WindowName;
-}   WindowSet;
+}   Window_t;
 
-void WindowInit(WindowSet *pWindowSet);
-void ShowWindow(WindowSet *pWindowSet);
-void CloseWindow(WindowSet *pWindowSet);
+void WindowInit(Window_t *pWindow);
+void ShowWindow(Window_t *pWindow);
+void CloseWindow(Window_t *pWindow);
 
 #endif
