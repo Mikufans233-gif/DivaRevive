@@ -1,3 +1,9 @@
 [submodule "SDL"]
 	path = SDL
 	url = https://github.com/libsdl-org/SDL.git
+[submodule "SDL_image"]
+	path = SDL_image
+	url = ./SDL_image/
+[submodule "libfyaml"]
+	path = libfyaml
+	url = ./libfyaml
