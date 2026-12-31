@@ -8,7 +8,8 @@ struct ImageStruct {
 };
 typedef struct ImageStruct Image_t;
 
-struct WindowStruct {
+struct WindowStruct {   /* basic information about window, \
+    which shall be linked with other elements like images */
     struct {
         int Height;
         int Width;
@@ -30,20 +31,23 @@ typedef struct ColorStruct Color_t;
 
 struct BackgroundStruct {
     Color_t Color;
-    Window_t pBindWindow;
+    Window_t *pBindWindow;
 };
 typedef struct BackgroundStruct Bg_t;
 
-struct LayerStruct { // layer has no fixed number, so list an element
+struct LayerStruct { /* layer has no fixed number, so here list \
+    only an element */
     Image_t Image;
-    Window_t pBindWindow;
+    Window_t *pBindWindow;
+    SDL_Texture *pTexture;
+    SDL_FRect Rectangle;    // the rectangle the layer belongs
 };
 typedef struct LayerStruct Layer_t;
 
 struct PositionStruct {
-    double x, y;
+    float x, y;
 };
-typedef PositionStruct Position_t;
+typedef struct PositionStruct Position_t;
 
 struct NoteStruct {
     Position_t Position;
@@ -51,4 +55,8 @@ struct NoteStruct {
 };
 typedef struct NoteStruct Note_t;
 
+void WindowInit(Window_t *Window);
+void SetBackgroundColor(Bg_t *Background);
+void SetImage(Layer_t *Layer);
+void SetLayerWindowCentered(Layer_t *Layer);
 #endif
