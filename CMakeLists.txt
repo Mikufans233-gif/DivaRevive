@@ -31,6 +31,7 @@ add_subdirectory(libfyaml EXCLUDE_FROM_ALL)
 
 # add my SHALLOW implementation for layers
 file(GLOB LAYERS_SOURCES "Layers/*.c")
+add_library(Layers STATIC ${LAYERS_SOURCES})
 target_include_directories(Layers PUBLIC "Layers/")
 target_compile_features(Layers PUBLIC c_std_23)
 
