@@ -24,17 +24,21 @@ target_compile_features(SQLite3 PUBLIC c_std_23)
 
 # add SDL3 library
 add_subdirectory(SDL EXCLUDE_FROM_ALL)
+add_subdirectory(SDL_image EXCLUDE_FROM_ALL)
+
+# add yaml parsing library
+add_subdirectory(libfyaml EXCLUDE_FROM_ALL)
 
 # add my SHALLOW implementation for layers
 file(GLOB LAYERS_SOURCES "Layers/*.c")
-add_library(Layers STATIC ${LAYERS_SOURCES})
 target_include_directories(Layers PUBLIC "Layers/")
 target_compile_features(Layers PUBLIC c_std_23)
 
 add_executable(main main.c)
 target_link_libraries(main PUBLIC SQLite3)  #target to be linked -- how to link -- libraries to be linked
-target_link_libraries(main PUBLIC SDL3::SDL3)
+target_link_libraries(main PUBLIC SDL3::SDL3 SDL3_image::SDL3_image)
 target_link_libraries(main PUBLIC Layers)
+target_link_libraries(main PUBLIC libfyaml)
 target_compile_features(main PUBLIC c_std_23)
 
 message("Dive in the REVIVED Diva World now!")

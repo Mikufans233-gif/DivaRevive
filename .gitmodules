@@ -3,7 +3,7 @@
 	url = https://github.com/libsdl-org/SDL.git
 [submodule "SDL_image"]
 	path = SDL_image
-	url = ./SDL_image/
+	url = https://github.com/libsdl-org/SDL_image.git
 [submodule "libfyaml"]
 	path = libfyaml
-	url = ./libfyaml
+	url = https://github.com/pantoniou/libfyaml.git
